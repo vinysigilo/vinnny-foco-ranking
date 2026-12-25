@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="blue">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Vinnny Foco · Ranking ao vivo</title>
+  <meta name="description" content="Ranking ao vivo de foco, pomodoros e programas do grupo Vinnny Foco.">
+  <meta name="theme-color" content="#050b1c">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-in">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">V</div>
+        <div class="brand-txt">
+          <div class="brand-title">
+            <span>Vinnny Foco</span>
+            <span class="brand-badge">RANKING</span>
+          </div>
+          <div class="sync-line">
+            <span class="sync-dot load" id="syncDot"></span>
+            <span id="syncTxt">Conectando...</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <div class="pal-dots" role="group" aria-label="Tema de cor">
+          <button type="button" class="pal-btn blue" data-theme="blue" aria-pressed="true" title="Tema Azul"></button>
+          <button type="button" class="pal-btn red" data-theme="red" aria-pressed="false" title="Tema Vermelho"></button>
+          <button type="button" class="pal-btn purple" data-theme="purple" aria-pressed="false" title="Tema Roxo"></button>
+          <button type="button" class="pal-btn green" data-theme="green" aria-pressed="false" title="Tema Verde"></button>
+        </div>
+        <button type="button" class="btn sm" id="refreshBtn" title="Atualizar agora">↻ Atualizar</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="toolbar">
+      <div class="period-btns" id="periodBtns" role="group" aria-label="Período do ranking"></div>
+      <input type="search" class="search-box" id="searchInput" placeholder="Buscar integrante..." aria-label="Buscar integrante">
+    </div>
+
+    <section class="kpi-grid" aria-label="Resumo do grupo">
+      <div class="kpi">
+        <span class="lbl" id="kpiTotLbl">Total (semana)</span>
+        <span class="kpi-val" id="kpiTotVal">--</span>
+        <span class="kpi-sub" id="kpiTotSub">carregando...</span>
+      </div>
+      <div class="kpi">
+        <span class="lbl">Online agora</span>
+        <span class="kpi-val grn" id="kpiLiveVal">--</span>
+        <span class="kpi-sub" id="kpiLiveSub">em foco ativo</span>
+      </div>
+      <div class="kpi">
+        <span class="lbl">Pomodoros</span>
+        <span class="kpi-val" id="kpiPomoVal">--</span>
+        <span class="kpi-sub" id="kpiPomoSub">no período</span>
+      </div>
+    </section>
+
+    <div id="stateBox" class="state-box">
+      <div class="state-title">CARREGANDO RANKING...</div>
+      <div class="state-sub">Buscando tempos de foco e status ao vivo do grupo.</div>
+    </div>
+
+    <div id="contentArea" class="layout" hidden>
+      <div class="col-main">
+        <section class="card">
+          <div class="split">
+            <span class="lbl" id="podTitle">Pódio da semana</span>
+            <span class="lbl" id="memberCount">0 integrantes</span>
+          </div>
+          <div class="rk-podium" id="rkPodium"></div>
+          <div class="rk-grp-bar" id="rkGrpBar" title="Participação no tempo total do período"></div>
+        </section>
+
+        <section class="card">
+          <div class="split">
+            <span class="lbl">Classificação completa</span>
+            <span class="lbl" id="boardHint">toque para ver perfil</span>
+          </div>
+          <div class="rk-board" id="rkBoard"></div>
+        </section>
+      </div>
+
+      <aside class="col-side">
+        <section class="card">
+          <div class="split">
+            <span class="lbl">Focando agora</span>
+            <span class="lbl" id="liveCount" style="color:var(--grn)">0 ao vivo</span>
+          </div>
+          <div class="rk-live-list" id="rkLiveList"></div>
+        </section>
+
+        <section class="card">
+          <div class="lbl">Sobre o ranking</div>
+          <p class="hint" style="margin-top:8px">
+            Atualiza automaticamente a cada 60 segundos direto do aplicativo <b>Vinnny Foco</b>.
+          </p>
+          <p class="hint">
+            Toque em qualquer integrante para abrir o calendário dos últimos 2 meses, programas usados e redes.
+          </p>
+        </section>
+      </aside>
+    </div>
+
+    <footer class="footer">VINNNY FOCO · RANKING SOMENTE LEITURA · FUSO HORÁRIO DE BRASÍLIA</footer>
+  </main>
+
+  <div class="prof-modal-bg" id="profBg" hidden>
+    <div class="prof-modal" role="dialog" aria-modal="true" aria-labelledby="profName">
+      <div class="prof-head">
+        <div class="prof-av-lg" id="profAv"></div>
+        <div class="prof-title">
+          <div class="prof-name" id="profName"></div>
+          <div class="prof-sub" id="profSub"></div>
+        </div>
+        <button type="button" class="btn sm" id="profClose" aria-label="Fechar perfil">✕</button>
+      </div>
+      <div class="prof-body">
+        <div class="prof-stats" id="profStats"></div>
+        <div class="prof-grid">
+          <div class="card" style="box-shadow:none">
+            <div class="pcal-head">
+              <span class="lbl">Calendário de foco</span>
+              <div class="pcal-tabs" id="pcalTabs"></div>
+            </div>
+            <div class="pcal-dow"><span>S</span><span>T</span><span>Q</span><span>Q</span><span>S</span><span>S</span><span>D</span></div>
+            <div class="pcal-days" id="pcalDays"></div>
+            <div class="pcal-note" id="pcalNote"></div>
+            <div class="pcal-policy" id="pcalPolicy"></div>
+          </div>
+
+          <div class="prof-right">
+            <div class="card" style="box-shadow:none">
+              <div class="pcal-head">
+                <span class="lbl">Programas ativos</span>
+                <div class="pcal-tabs" id="pprogTabs"></div>
+              </div>
+              <div class="pprog-list" id="pprogList"></div>
+              <p class="hint" id="pprogHint"></p>
+            </div>
+
+            <div class="card" id="profSocCard" style="box-shadow:none" hidden>
+              <div class="lbl">Redes e links</div>
+              <div class="soc-list" id="profSocList"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
